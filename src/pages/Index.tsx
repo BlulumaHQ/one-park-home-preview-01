@@ -2,9 +2,9 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/SiteLayout";
+import HomeHero from "@/components/HomeHero";
 import { ArrowRight, Home, Dumbbell, TreePine, MapPin } from "lucide-react";
 
-import heroImg from "@/assets/hero-image.jpg";
 import interiorsImg from "@/assets/onepark_interiors_02.jpg";
 import homepageImg from "@/assets/onepark_homepage_05.jpg";
 import amenitiesImg from "@/assets/onepark_amenities_02.jpg";
@@ -22,65 +22,7 @@ const fadeUp = {
 const Index = () => {
   return (
     <SiteLayout>
-      {/* Hero */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImg})` }}
-        />
-        <div className="absolute inset-0 bg-primary/60" />
-        <div className="relative z-10 container-custom text-center text-primary-foreground">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-xs md:text-sm uppercase tracking-[0.3em] font-semibold mb-6 text-primary-foreground/80"
-          >
-            Now Selling — Central Richmond
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="heading-display max-w-4xl mx-auto mb-6"
-          >
-            The One Community That Has it All
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="text-body max-w-2xl mx-auto mb-10 text-primary-foreground/85"
-          >
-            Three Terraced Towers Encircling a Private Park in Central Richmond with move-in ready 1, 2, & 3 bedroom homes.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center"
-          >
-            <Link to="/contact">
-              <Button variant="hero" size="xl">
-                Register Now
-              </Button>
-            </Link>
-            <Link to="/floorplans">
-              <Button variant="hero-outline" size="xl">
-                View Floorplans
-              </Button>
-            </Link>
-          </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            className="mt-8 text-xs uppercase tracking-widest text-primary-foreground/60 font-medium"
-          >
-            Presentation Centre Open Daily 12–5pm · Closed Fridays
-          </motion.p>
-        </div>
-      </section>
+      <HomeHero />
 
       {/* Community in Bloom */}
       <section className="section-padding bg-section-alt">
