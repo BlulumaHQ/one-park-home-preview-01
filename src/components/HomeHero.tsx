@@ -6,10 +6,12 @@ import aerialImg from "@/assets/hero-image.jpg";
 import livingImg from "@/assets/onepark_interiors_02.jpg";
 import gardenImg from "@/assets/onepark_amenities_02.jpg";
 
-// Hero 工廠 — H10 Editorial Cover. The fixed header (h-20 / md:h-24) overlays the hero,
-// so the hero box includes it: mobile content area = min(560px, 100svh − header − 120px).
+// Hero 工廠 — H10 Editorial Cover. Header is fixed and transparent over the hero (h-20 / md:h-24),
+// so the hero box = header + per-device target (Hero round 2 sizes):
+// phone 80 + max(440, min(560, 100svh − 200)); tablet 96 + min(70svh, 640);
+// laptop/desktop 96 + min(80svh, 750), capped at 100svh − 64 so the next section peeks, never under 556.
 const HERO_H =
-  "h-[max(540px,min(660px,calc(100svh-110px)))] md:h-[min(76svh,720px)] lg:h-[max(560px,min(80svh,750px,calc(100svh-110px)))]";
+  "h-[max(520px,min(640px,calc(100svh-120px)))] md:h-[calc(min(70svh,640px)+96px)] lg:h-[max(556px,min(calc(80svh+96px),846px,calc(100svh-64px)))]";
 
 const PURPLE = "#554f93";
 const RED = "#de3a3a";
@@ -29,7 +31,7 @@ type CoverProps = {
 function Cover({ issue, section, title, body, caption, primary, secondary, main = false, titleClass = "" }: CoverProps) {
   const H = main ? "h1" : "h2";
   return (
-    <div className="container-custom flex h-full flex-col pb-16 pt-[104px] text-white md:pb-20 md:pt-32">
+    <div className="container-custom flex h-full flex-col pb-16 pt-[104px] text-white md:pb-20 md:pt-32 [@media(max-height:700px)]:pt-[92px]">
       <div data-hero-in className="flex items-center justify-between border-b border-white/45 pb-2.5 text-[10px] font-bold uppercase tracking-[0.3em] md:text-[11px]">
         <span>{issue}</span>
         <span className="hidden md:inline">One Park · Central Richmond, BC</span>
@@ -42,7 +44,7 @@ function Cover({ issue, section, title, body, caption, primary, secondary, main 
       <div className="grid items-end gap-6 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
           <div data-hero-in className="mb-3 h-[3px] w-10" style={{ background: RED }} />
-          <p data-hero-in className="mb-5 max-w-[460px] text-sm font-medium leading-relaxed text-white/90 md:mb-6 md:text-base">{body}</p>
+          <p data-hero-in className="mb-5 max-w-[460px] text-sm font-medium leading-relaxed text-white/90 md:mb-6 md:text-base [@media(max-height:700px)]:mb-4">{body}</p>
           <div data-hero-in className="flex flex-wrap gap-3">
             <Link to={primary[1]}>
               <Button variant="hero" size="lg">{primary[0]}</Button>
