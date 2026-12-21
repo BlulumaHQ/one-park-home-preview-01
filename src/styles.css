@@ -1,0 +1,250 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "@fontsource/epilogue/400.css";
+@import "@fontsource/epilogue/500.css";
+@import "@fontsource/epilogue/600.css";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource-variable/source-serif-4/wght-italic.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-sans: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-display: "Epilogue", ui-sans-serif, system-ui, sans-serif;
+  --color-stone: #ECEAE2;
+  --color-stone2: #E2DED2;
+  --color-moss: #24382C;
+  --color-moss2: #1D2C23;
+  --color-ink: #1B231E;
+  --color-chalk: #F4F2EA;
+  --color-ochre: #D49A2E;
+  --color-ochre-d: #7A5110;
+  --color-lawn: #C9D3B1;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.129 0.042 264.695);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.129 0.042 264.695);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.129 0.042 264.695);
+  --primary: oklch(0.208 0.042 265.755);
+  --primary-foreground: oklch(0.984 0.003 247.858);
+  --secondary: oklch(0.968 0.007 247.896);
+  --secondary-foreground: oklch(0.208 0.042 265.755);
+  --muted: oklch(0.968 0.007 247.896);
+  --muted-foreground: oklch(0.554 0.046 257.417);
+  --accent: oklch(0.968 0.007 247.896);
+  --accent-foreground: oklch(0.208 0.042 265.755);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(0.929 0.013 255.508);
+  --input: oklch(0.929 0.013 255.508);
+  --ring: oklch(0.704 0.04 256.788);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.129 0.042 264.695);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.208 0.042 265.755);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.929 0.013 255.508);
+  --primary-foreground: oklch(0.208 0.042 265.755);
+  --secondary: oklch(0.279 0.041 260.031);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.279 0.041 260.031);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.279 0.041 260.031);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-stone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+}
+
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .slide { transition: none !important; } }
+
+/* Chinese headings: break only at punctuation/spaces and balance line lengths (no lone last character). */
+:lang(zh-Hant) :is(h1, h2, h3), :lang(zh-Hans) :is(h1, h2, h3) { word-break: keep-all; line-break: strict; text-wrap: balance; }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Each site sets its OWN fonts here (in @theme inline above) and its own base colours
+   inside @layer base, so Tailwind utility classes can still override them. */
+
+/* Hero 工廠 v2 */
+.hf-marquee { animation: hf-marquee 26s linear infinite; }
+@keyframes hf-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hf-marquee { animation: none; } }
+
+@layer components {
+/* ── One Park · concept A "Sun study" ─────────────────────────── */
+.wrap { margin-inline: auto; max-width: 1280px; padding-inline: 20px; }
+@media (min-width: 768px) { .wrap { padding-inline: 40px; } }
+.disp { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.025em; line-height: 1.02; }
+.label { font-family: var(--font-display); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+.btn { font-family: var(--font-display); display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 50px; padding: 0 26px; font-weight: 600; font-size: 16px; text-decoration: none; border-radius: 999px; transition: transform .2s cubic-bezier(.2,.8,.3,1.4), background-color .3s, color .3s; }
+.btn:active { transform: scale(.95); }
+.btn-ochre { background: var(--color-ochre); color: #1B231E; }
+.btn-ochre:hover { background: #E0AA45; }
+.btn-moss { background: var(--color-moss); color: #F4F2EA; }
+.btn-moss:hover { background: #2F4A3A; }
+.btn-line { border: 1.5px solid currentColor; }
+.btn-line:hover { background: rgba(27,35,30,.06); }
+.ulink { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+}
+
+/* loader (once per session; html.ld set before first paint) */
+.ld-screen { display: none; }
+html.ld .ld-screen { display: grid; }
+html.ld body { overflow: hidden; }
+html.ld .ld-orbit { animation: ld-orbit 2s cubic-bezier(.45,.05,.3,1) both; }
+@keyframes ld-orbit { from { transform: rotate(-170deg); } to { transform: rotate(-10deg); } }
+html.ld .ld-screen .mk-c0, html.ld .ld-screen .mk-c1, html.ld .ld-screen .mk-c2 { transform-box: view-box; transform-origin: 50% 50%; animation: ld-c .9s cubic-bezier(.2,.8,.2,1) both; }
+html.ld .ld-screen .mk-c1 { animation-delay: .25s; }
+html.ld .ld-screen .mk-c2 { animation-delay: .5s; }
+@keyframes ld-c { from { opacity: 0; transform: rotate(-120deg) scale(.6); } }
+html.ld-out .ld-screen { animation: ld-iris .75s cubic-bezier(.7,0,.3,1) both; }
+@keyframes ld-iris { from { clip-path: circle(150% at 50% 50%); } to { clip-path: circle(0% at 50% 50%); } }
+
+/* LG custom: crescents turn into place one by one, the word slides out from behind them;
+   hover = the sun moves on, the crescents turn a third of a circle */
+.lg-anim .lg-c { transform-box: view-box; transform-origin: 14.25% 50%; animation: lg-c 1s cubic-bezier(.2,.8,.2,1) both; }
+.lg-anim .lg-c1 { animation-delay: .15s; }
+.lg-anim .lg-c2 { animation-delay: .3s; }
+.lg-anim .lg-word { animation: lg-word .9s cubic-bezier(.2,.8,.2,1) .55s both; }
+@keyframes lg-c { from { opacity: 0; transform: rotate(-120deg); } }
+@keyframes lg-word { from { clip-path: inset(0 100% 0 0); transform: translateX(-12px); } to { clip-path: inset(0 0 0 0); } }
+.logo-link .lg-mark { transform-box: view-box; transform-origin: 14.25% 50%; transition: transform 1.1s cubic-bezier(.3,.7,.2,1); }
+.logo-link:hover .lg-mark { transform: rotate(120deg); }
+
+/* sun path that runs through the sections, drawn as you scroll */
+.sunpath { stroke-dasharray: 2 10; }
+
+/* light sweep across a home photo on hover */
+.sweep { position: relative; overflow: hidden; }
+.sweep::after { content: ""; position: absolute; inset: -20% -60%; background: linear-gradient(105deg, transparent 40%, rgba(255,236,200,.38) 50%, transparent 60%); transform: translateX(-70%); transition: transform 1.1s cubic-bezier(.3,.7,.2,1); pointer-events: none; }
+.sweep:hover::after { transform: translateX(70%); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lg-anim .lg-c, .lg-anim .lg-word, .ld-orbit { animation: none !important; }
+  .logo-link:hover .lg-mark { transform: none; }
+  .sweep::after { display: none; }
+}
